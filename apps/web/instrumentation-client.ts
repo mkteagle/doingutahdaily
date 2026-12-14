@@ -11,6 +11,7 @@ if (projectToken && host) {
     capture_performance: { web_vitals: true },
     person_profiles: "never",
     disable_session_recording: true,
+    disable_surveys: true,
     mask_all_text: true,
     mask_all_element_attributes: true,
   });
