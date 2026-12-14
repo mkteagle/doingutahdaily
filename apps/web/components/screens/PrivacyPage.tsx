@@ -25,7 +25,7 @@ const SECTIONS = [
     icon: Cookie,
     title: "Cookies",
     content:
-      "We use cookies and similar tracking technologies to track activity on our service and hold certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.",
+      "We use PostHog to understand how visitors find and use our website. It uses cookies and similar technologies to measure page visits, traffic sources, site interactions, and performance. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.",
   },
   {
     icon: UserCheck,
