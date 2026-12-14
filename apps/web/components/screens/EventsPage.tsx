@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { useCalendarEvents } from "@/hooks/useCalendarEvents";
 import type { CalendarEvent } from "@/lib/googleCalendar";
 import type { Category } from "@/constants/categories";
@@ -304,10 +305,19 @@ export default function EventsPage() {
             : (
               <div className="lg:col-span-2 py-20 text-center">
                 <Calendar size={40} className="mx-auto mb-4 text-muted-foreground/40" />
-                <p className="font-display text-xl text-foreground mb-2">No events found</p>
-                <p className="text-sm text-muted-foreground">
-                  Try adjusting your search or filters
+                <p className="font-display text-xl text-foreground mb-2">
+                  {search || activeCategories.length ? "No matching events" : `No ${tab} events listed`}
                 </p>
+                {search || activeCategories.length ? (
+                  <p className="text-sm text-muted-foreground">Try adjusting your search or filters.</p>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    Find more Utah family outings in our{" "}
+                    <Link href="/activities" className="text-primary underline">activities directory</Link>
+                    {" "}and{" "}
+                    <Link href="/blog" className="text-primary underline">stories and guides</Link>.
+                  </p>
+                )}
               </div>
             )}
         </div>

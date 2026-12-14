@@ -19,18 +19,29 @@ function articleUrl(slug: string) {
   return `${SITE_URL}/blog/${encodeURIComponent(slug)}`;
 }
 
+function storyDescription(excerpt: string | null, title: string) {
+  const plainText = excerpt
+    ?.replace(/!(?:\[[^\]]*\]|[\w.-]*)\([^\n)]*(?:\)|$)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/https?:\/\/\S+/gi, " ")
+    .replace(/[*_]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return plainText || `Read ${title} on Doing Utah Daily.`;
+}
+
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return { title: "Story unavailable", robots: { index: false, follow: true } };
-
-  const description = post.excerpt?.trim() || `Read ${post.title} on Doing Utah Daily for local tips and family outings in Utah.`;
+  if (!post) notFound();
 
   return {
     ...pageMetadata({
       path: `/blog/${encodeURIComponent(post.slug)}`,
       title: post.title,
-      description,
+      description: storyDescription(post.excerpt, post.title),
       coverImage: post.coverImage,
       article: {
         publishedTime: (post.publishedAt ?? post.createdAt).toISOString(),
@@ -83,7 +94,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         "@id": url + "#article",
         mainEntityOfPage: url,
         headline: post.title,
-        description: post.excerpt || undefined,
+        description: storyDescription(post.excerpt, post.title),
         image: post.coverImage ? [new URL(post.coverImage, SITE_URL).href] : undefined,
         datePublished: date,
         dateModified: post.updatedAt.toISOString(),

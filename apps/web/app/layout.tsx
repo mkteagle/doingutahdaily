@@ -3,8 +3,6 @@ import { SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/pageMetadata";
 import "./globals.css";
 import { ThemeProvider } from "@/theme/theme";
-import { Suspense } from "react";
-import { EnhancedLoadingScreen } from "@/components/Loading/EnhancedLoadingScreen";
 import MDXWrapper from "./MdxWrapper";
 import { ImageBrightnessProvider } from "@/context/ImageBrightnessContext";
 import { SiteLayout } from "@/components/Layout/SiteLayout";
@@ -68,13 +66,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body>
         <ThemeProvider>
-          <Suspense fallback={<EnhancedLoadingScreen />}>
-            <MDXWrapper>
-              <ImageBrightnessProvider>
-                <SiteLayout>{children}</SiteLayout>
-              </ImageBrightnessProvider>
-            </MDXWrapper>
-          </Suspense>
+          <MDXWrapper>
+            <ImageBrightnessProvider>
+              <SiteLayout>{children}</SiteLayout>
+            </ImageBrightnessProvider>
+          </MDXWrapper>
         </ThemeProvider>
       </body>
     </html>
